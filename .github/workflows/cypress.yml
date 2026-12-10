@@ -18,11 +18,20 @@ jobs:
         with:
           node-version: 22
           
+      - name: Subir o site
+        working-directory: webdojo/web
+        run: |
+          npx --yes serve@14 -s dist -l 3000 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://127.0.0.1:3000; then echo "Site no ar!"; break; fi
+            echo "Aguardando o site... tentativa $i"
+            sleep 2
+          done
+          curl -s -o /dev/null http://127.0.0.1:3000 || { echo "O site nao subiu"; exit 1; }
+
       - name: Rodar os testes
         uses: cypress-io/github-action@v6
         with:
           working-directory: webdojo/web
-          start: npm run dev
-          wait-on: 'http://127.0.0.1:3000'
       
       
