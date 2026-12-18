@@ -1,11 +1,29 @@
 describe('template spec',()=>{
 
     it('Login com sucesso',()=>{
-        cy.viewport(1440,1080)
-        cy.visit('http://localhost:3000')
+        cy.start()
+        cy.submitLoginForm('papito@webdojo.com','katana123')
 
-        cy.get('#email').type('papito@webdojo.com')
-        cy.get('#password').type('katana123')
-        cy.contains('Entrar').click()
+        cy.get('[data-cy="user-name"]')
+            .should('be.visible')
+            .and('have.text','Fernando Papito')
+    })
+
+    it('Não deve logar com senha invalida', ()=>{
+        cy.start()
+        cy.submitLoginForm('papito@webdojo.com','katana321')
+
+        cy.contains('Acesso negado! Tente novamente.')
+        .should('be.visible')
+
+    })
+
+        it('Não deve logar com email invalida', ()=>{
+        cy.start()
+        cy.submitLoginForm('404@webdojo.com','katana123')
+
+        cy.contains('Acesso negado! Tente novamente.')
+        .should('be.visible')
+
     })
 })
