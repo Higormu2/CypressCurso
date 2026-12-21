@@ -6,6 +6,8 @@ yarn-error.log*
 pnpm-debug.log*
 
 
+cypress.env.json
+
 
 # Editor/IDE
 .idea/
