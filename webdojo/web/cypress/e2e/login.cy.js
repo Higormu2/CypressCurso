@@ -6,7 +6,7 @@ describe('template spec',()=>{
 
         cy.get('[data-cy="user-name"]')
             .should('be.visible')
-            .and('have.text','Fernando Papito')
+            .and('have.text','Fernando Errado')
     })
 
     it('Não deve logar com senha invalida', ()=>{
