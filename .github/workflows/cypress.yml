@@ -36,4 +36,11 @@ jobs:
         env:
           CYPRESS_LOGIN: ${{ secrets.LOGINWEBDOJO }}
           CYPRESS_SENHA: ${{ secrets.SENHADOWEBDOJO }}
+      - name: Salvar screenshots se falhar
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: webdojo/web/cypress/screenshots
+          retention-days: 1
       
